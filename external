@@ -1,0 +1,35 @@
+2)Program: 
+
+import pandas as pd 
+from sklearn.preprocessing import StandardScaler 
+from sklearn.decomposition import PCA 
+df=pd.read_csv("Iris.csv") 
+X=StandardScaler().fit_transform(df.iloc[:,:-1]) 
+print(PCA(n_components=2).fit_transform(X).shape)
+
+6)Program: 
+import pandas as pd 
+from sklearn.model_selection import train_test_split 
+from sklearn.neighbors import KNeighborsClassifier 
+df=pd.read_csv("diabetes.csv") 
+X=df.drop('Outcome',axis=1); y=df['Outcome'] 
+X_train,X_test,y_train,y_test=train_test_split(X,y,test_size=0.2) 
+print(KNeighborsClassifier().fit(X_train,y_train).score(X_test,y_test))
+
+9)Program: 
+import pandas as pd 
+from sklearn.model_selection import train_test_split 
+from sklearn.linear_model import LinearRegression 
+df=pd.read_csv("Global_Mobile_Prices_2025_Extended.csv").dropna() 
+X=df[['ram_gb','storage_gb']]; y=df['price_usd'] 
+X_train,X_test,y_train,y_test=train_test_split(X,y,test_size=0.2) 
+print(LinearRegression().fit(X_train,y_train).score(X_test,y_test))
+
+13)Program: 
+import pandas as pd 
+from sklearn.ensemble import RandomForestClassifier 
+from sklearn.model_selection import train_test_split 
+df=pd.read_csv("Iris.csv") 
+X=df.iloc[:,:-1]; y=df.iloc[:,-1] 
+X_train,X_test,y_train,y_test=train_test_split(X,y,test_size=0.2) 
+print(RandomForestClassifier(n_estimators=50).fit(X_train,y_train).score(X_test,y_test))
